@@ -22,6 +22,7 @@ const syncUserCreation = inngest.createFunction(
       email: email_addresses[0].email_address,
       full_name: `${first_name} ${last_name}`,
       profile_picture: image_url,
+      username,
     };
 
     await User.create(userData);
@@ -52,6 +53,7 @@ const syncUserDeletion = inngest.createFunction(
   { event: 'clerk/user.deleted' },
 
   async ({ event }) => {
+    const { id } = event.data;
     await User.findByIdAndDelete(id);
   }
 );
